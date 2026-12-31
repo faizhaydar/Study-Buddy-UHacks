@@ -1,1 +1,1 @@
-# U-Hacks--
+# Study Buddy
