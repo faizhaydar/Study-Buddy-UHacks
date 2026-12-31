@@ -1,0 +1,18 @@
+# Rahasia: jangan pernah di-push
+.env
+.env.*
+!.env.example
+secrets.h
+
+# Web
+node_modules/
+.next/
+.vercel/
+
+# Firmware
+build/
+
+# OS dan editor
+.DS_Store
+Thumbs.db
+.vscode/
