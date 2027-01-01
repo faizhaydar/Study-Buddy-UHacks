@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Task Manager</title>
+</head>
+
+<body>
+
+    <!-- AUTHENTICATION SECTION -->
+    <div id="authSection">
+
+        <h1>My Task Manager</h1>
+
+        <h2>Sign Up</h2>
+
+        <input id="signupName"
+               type="text"
+               placeholder="Name">
+               
+        <input id="signupEmail"
+               type="email"
+               placeholder="Email">
+
+        <input id="signupPassword"
+               type="password"
+               placeholder="Password">
+
+        <button id="signupBtn">Sign Up</button>
+
+
+        <h2>Login</h2>
+
+        <input id="loginEmail"
+               type="email"
+               placeholder="Email">
+
+        <input id="loginPassword"
+               type="password"
+               placeholder="Password">
+
+        <button id="loginBtn">Login</button>
+
+    </div>
+
+
+    <!-- DASHBOARD SECTION -->
+    <div id="dashboard" hidden>
+
+        <h1>My Dashboard</h1>
+
+        <p id="welcome"></p>
+
+        <button id="logoutBtn">Logout</button>
+
+        <hr>
+
+        <h2>My Tasks</h2>
+
+        <!-- ADD TASK -->
+        <input id="taskInput"
+               type="text"
+               placeholder="Enter a new task">
+
+        <button id="addTaskBtn">Add Task</button>
+
+        <!-- DISPLAY TASKS -->
+        <ul id="taskList"></ul>
+
+    </div>
+
+
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- JAVASCRIPT -->
+    <script src="app.js"></script>
+
+</body>
+</html>
