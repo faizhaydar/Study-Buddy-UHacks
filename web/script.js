@@ -246,7 +246,8 @@ async function loadTasks() {
     const { data, error } = await supabaseClient
         .from("tasks")
         .select("*")
-        .order("id", { ascending: false });
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
 
     if (error) {
         alert(error.message);
@@ -371,7 +372,6 @@ async function loadTasks() {
         }
 
         select.addEventListener("change", saveUrgency);
-        select.addEventListener("blur", saveUrgency);
     });
 
 
@@ -666,7 +666,7 @@ async function loadTimeTable() {
         timeLabel.style.gridRow = i + 2;
 
         timeLabel.textContent =
-            String(hours).padStart(2, "0") +
+            String(hours).padStart(2, "0") + ":" +
             String(minutes).padStart(2, "0");
 
         timetableList.appendChild(timeLabel);
@@ -742,86 +742,6 @@ async function loadTimeTable() {
         timetableList.appendChild(classDiv);
     });
 
-}
-
-async function editClass(classItem) {
-
-    // Ask user for new information
-    const newSubject = prompt(
-        "Enter subject:",
-        classItem.subject
-    );
-
-    if (newSubject === null) return;
-
-    const newDay = prompt(
-        "Enter day (Monday-Friday):",
-        classItem.day
-    );
-
-    if (newDay === null) return;
-
-    const newStartTime = prompt(
-        "Enter start time (HH:MM):",
-        classItem.start_time.slice(0, 5)
-    );
-
-    if (newStartTime === null) return;
-
-    const newEndTime = prompt(
-        "Enter end time (HH:MM):",
-        classItem.end_time.slice(0, 5)
-    );
-
-    if (newEndTime === null) return;
-
-    const newPlace = prompt(
-        "Enter classroom / location:",
-        classItem.place || ""
-    );
-
-    if (newPlace === null) return;
-
-    // Validation
-    const validDays = [
-        "Monday", "Tuesday", "Wednesday",
-        "Thursday", "Friday", "Saturday", "Sunday"
-    ];
-
-    if (!newSubject.trim() ||
-        !validDays.includes(newDay) ||
-        !newStartTime ||
-        !newEndTime) {
-
-        alert("Please enter valid information!");
-        return;
-    }
-
-    if (newEndTime <= newStartTime) {
-        alert("End time must be later than start time!");
-        return;
-    }
-
-    // Update Supabase
-    const { error } = await supabaseClient
-        .from("time_table")
-        .update({
-            subject: newSubject.trim(),
-            day: newDay,
-            start_time: newStartTime,
-            end_time: newEndTime,
-            place: newPlace.trim()
-        })
-        .eq("id", classItem.id)
-        .eq("user_id", currentUser.id);
-
-    if (error) {
-        alert(error.message);
-    } else {
-        alert("Class updated successfully!");
-        loadTimeTable();
-        loadClassTable();
-    }
 }
 
 
