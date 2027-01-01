@@ -11,7 +11,7 @@
     <!-- AUTHENTICATION SECTION -->
     <div id="authSection">
 
-        <h1>My Task Manager</h1>
+        <h1>Study Buddy</h1>
 
         <h2>Sign Up</h2>
 
@@ -51,10 +51,12 @@
        <h1>My Dashboard</h1>
        <p id="welcome"></p>
        <button id="logoutBtn">Logout</button>
+       <button id="connectDeviceBtn">Connect Device</button> 
+       <button id="disconnectDeviceBtn" hidden>Disconnect Device</button> 
 
        <hr>
        <!-- Timetable section -->
-       <h2>My Timetable</h2>
+       <h2>Timetable</h2>
        <h3>Add a Class</h3>
               <label>Subject:</label>
               <input id="subjectInput" type="text"
@@ -141,6 +143,7 @@
         <hr>
 
        <!-- Task Section -->
+       <div>
        <input
               id="taskInput"
               type="text"
@@ -164,6 +167,7 @@
 
        <!-- DISPLAY TASKS -->
        <ul id="taskList"></ul>
+       </div>
     </div>
 
 
