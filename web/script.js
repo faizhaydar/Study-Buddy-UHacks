@@ -1,5 +1,5 @@
 // ==========================================
-//  CONNECT TO SUPABASE (Do not modify)
+//  CONNECTION TO SUPABASE (DO NOT CHANGE THIS PART)
 // ==========================================
 
 const supabaseUrl = "https://iqhaujafwxrqqceqmcmg.supabase.co" 
@@ -31,6 +31,9 @@ const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 
+const deadlineInput = document.getElementById("deadlineInput");
+const urgencyInput = document.getElementById("urgencyInput");
+
 let currentUser = null;
 
 
@@ -50,6 +53,8 @@ signupBtn.addEventListener("click", async () => {
         options: {
             data: {
                 display_name: name
+                // Can add more user metadata here if needed
+                // For example: age, address, etc.
             }
         }
     });
@@ -111,9 +116,16 @@ function showDashboard() {
 addTaskBtn.addEventListener("click", async () => {
 
     const title = taskInput.value.trim();
+    const deadline = deadlineInput.value;
+    const urgency = urgencyInput.value;
 
     if (title === "") {
         alert("Please enter a task!");
+        return;
+    }
+
+    if (deadline === "") {
+        alert("Please select a deadline!");
         return;
     }
 
@@ -122,7 +134,9 @@ addTaskBtn.addEventListener("click", async () => {
         .insert({
             title: title,
             completed: false,
-            user_id: currentUser.id
+            user_id: currentUser.id,
+            deadline: new Date(deadline).toISOString(),
+            urgency: urgency
         });
 
     if (error) {
@@ -130,12 +144,14 @@ addTaskBtn.addEventListener("click", async () => {
     } else {
 
         taskInput.value = "";
+        deadlineInput.value = "";
+        urgencyInput.value = "Medium";
 
         loadTasks();
-
     }
 
 });
+
 
 // ==================================================
 // LOAD TASK
@@ -169,6 +185,28 @@ async function loadTasks() {
 
         title.textContent = " " + task.title + " ";
         title.style.cursor = "pointer";
+
+
+        // Display task creation time
+        const createdAt = document.createElement("p");
+
+        createdAt.textContent =
+        "Created: " +
+        new Date(task.created_at).toLocaleString();
+
+        // Display deadline
+        const deadline = document.createElement("p");
+
+        deadline.textContent =
+            "Deadline: " +
+            new Date(task.deadline).toLocaleString();
+
+        // Display urgency
+        const urgency = document.createElement("p");
+
+        urgency.textContent =
+            "Urgency: " + task.urgency;
+
 
         // Click title to edit
         title.addEventListener("click", () => {
@@ -253,6 +291,9 @@ async function loadTasks() {
         // 5. ADD ELEMENTS TO LIST
         li.appendChild(checkbox);
         li.appendChild(title);
+        li.appendChild(createdAt);
+        li.appendChild(deadline);
+        li.appendChild(urgency);
         li.appendChild(deleteBtn);
 
         taskList.appendChild(li);
@@ -324,7 +365,7 @@ logoutBtn.addEventListener("click", async () => {
 
 
 //==============================================================
-// SAVE CURRENT PAGE
+// SAVE CURRENT PAGE (DO NOT CHANGE THIS PART)
 //================================================================
 
 // update the currentUser variable whenever the authentication state changes

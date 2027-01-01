@@ -55,18 +55,31 @@
 
         <hr>
 
-        <h2>My Tasks</h2>
+        
+       <!-- ADD TASK -->
+       <input
+              id="taskInput"
+              type="text"
+              placeholder="Enter a new task"
+       >
 
-        <!-- ADD TASK -->
-        <input id="taskInput"
-               type="text"
-               placeholder="Enter a new task">
+       <label for="deadlineInput">Deadline:</label>
+       <input
+              id="deadlineInput"
+              type="datetime-local"
+       >
 
-        <button id="addTaskBtn">Add Task</button>
+       <label for="urgencyInput">Urgency:</label>
+       <select id="urgencyInput">
+              <option value="Low">Low</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="High">High</option>
+       </select>
 
-        <!-- DISPLAY TASKS -->
-        <ul id="taskList"></ul>
+       <button id="addTaskBtn">Add Task</button>
 
+       <!-- DISPLAY TASKS -->
+       <ul id="taskList"></ul>
     </div>
 
 
@@ -74,7 +87,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
     <!-- JAVASCRIPT -->
-    <script src="app.js"></script>
+    <script src="script.js"></script>
 
 </body>
 </html>
