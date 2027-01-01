@@ -15,8 +15,61 @@ const supabaseClient = window.supabase.createClient(
     supabaseKey
 )
 
-console.log("Supabase connected!")
+// ==========================================
+//  CONNECTION TO ARDUINO 
+// ==========================================
 
+let serialPort = null;
+let serialWriter = null;
+
+const connectDeviceBtn =
+    document.getElementById("connectDeviceBtn");
+
+const deviceStatus =
+    document.getElementById("deviceStatus");
+
+
+async function connectDevice() {
+
+    // Check browser support
+    if (!("serial" in navigator)) {
+        alert("Please use a browser that supports Web Serial API, such as Chrome.");
+        return;
+    }
+
+    try {
+
+        // Ask user to select ESP32
+        serialPort = await navigator.serial.requestPort();
+
+        // Open USB connection
+        await serialPort.open({
+            baudRate: 115200
+        });
+
+        // Prepare communication
+        serialWriter = serialPort.writable.getWriter();
+
+        deviceStatus.textContent = "ESP32 connected!";
+        connectDeviceBtn.disabled = true;
+
+        alert("ESP32 connected successfully!");
+
+        // Send the latest data immediately
+        await syncDeviceData();
+
+    } catch (error) {
+
+        console.error("Connection failed:", error);
+
+        deviceStatus.textContent = "Connection failed";
+
+    }
+}
+
+connectDeviceBtn.addEventListener("click", connectDevice);
+
+console.log("Supabase connected!")
 
 // ==========================================
 //  GET HTML ELEMENTS 
@@ -57,6 +110,10 @@ const editEndTimeInput = document.getElementById("editEndTimeInput");
 const editPlaceInput =  document.getElementById("editPlaceInput");
 const saveClassBtn = document.getElementById("saveClassBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+//arduino elements
+const connectDeviceBtn =document.getElementById("connectDeviceBtn");
+connectDeviceBtn.addEventListener("click", connectDevice);
 
 let editingClassId = null;
 
@@ -880,3 +937,99 @@ saveClassBtn.addEventListener("click", async () => {
     }
 
 });
+
+
+
+//*********************************************************
+// ARDUINO FUNCTIONS
+//*********************************************************
+
+
+//==========================================
+//Send data to Arduino
+//==========================================
+async function sendToDevice(data) {
+
+    // Check whether device is connected
+    if (!serialWriter) {
+        console.log("ESP32 is not connected!");
+        return;
+    }
+
+    try {
+
+        // Convert JavaScript object into JSON text
+        const jsonData = JSON.stringify(data);
+
+        // Add newline so Arduino knows where a message ends
+        const message = jsonData + "\n";
+
+        // Convert text into bytes
+        const encoder = new TextEncoder();
+
+        // Send bytes through USB
+        await serialWriter.write(
+            encoder.encode(message)
+        );
+
+        console.log("Data sent to ESP32:", jsonData);
+
+    } catch (error) {
+
+        console.error("Failed to send data:", error);
+
+    }
+}
+
+//==========================================
+//get data from supabase to arduino
+//==========================================
+async function syncDeviceData() {
+
+    if (!currentUser || !serialWriter) {
+        return;
+    }
+
+    // 1. Fetch tasks
+    const { data: tasks, error: taskError } =
+        await supabaseClient
+            .from("tasks")
+            .select("title, completed, deadline, urgency")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false });
+
+    if (taskError) {
+        console.error("Task error:", taskError);
+        return;
+    }
+
+
+    // 2. Fetch timetable
+    const { data: timetable, error: timetableError } =
+        await supabaseClient
+            .from("time_table")
+            .select("subject, day, start_time, end_time, place")
+            .eq("user_id", currentUser.id);
+
+    if (timetableError) {
+        console.error("Timetable error:", timetableError);
+        return;
+    }
+
+
+    // 3. Combine data
+    const deviceData = {
+
+        tasks: tasks,
+
+        timetable: timetable,
+
+        currentTime: new Date().toISOString()
+
+    };
+
+
+    // 4. Send data to ESP32
+    await sendToDevice(deviceData);
+
+}
