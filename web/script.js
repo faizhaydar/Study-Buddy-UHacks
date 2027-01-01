@@ -14,7 +14,7 @@ console.log("Supabase connected!")
 
 
 // ==========================================
-//  GET HTML ELEMENTS
+//  GET HTML ELEMENTS 
 // ==========================================
 
 
@@ -46,7 +46,12 @@ signupBtn.addEventListener("click", async () => {
     const name = document.getElementById("signupName").value;
     const email = document.getElementById("signupEmail").value;
     const password = document.getElementById("signupPassword").value;
+    //Nanti coba tambahin google OAuth
 
+    if (name === "" || email === "" || password === "") {
+        alert("Please fill in all fields!");
+        return;
+    }
     const { data, error } = await supabaseClient.auth.signUp({
         email: email,
         password: password,
@@ -80,7 +85,7 @@ loginBtn.addEventListener("click", async () => {
 
     const { data, error } =
         await supabaseClient.auth.signInWithPassword({
-            email: email,
+            email: email, // Nanti coba tambahin google OAuth
             password: password
         });
 
@@ -174,13 +179,13 @@ async function loadTasks() {
 
         const li = document.createElement("li");
 
-        // 1. create checkbox
+        // create checkbox
         const checkbox = document.createElement("input");
 
         checkbox.type = "checkbox";
         checkbox.checked = task.completed;
 
-        // 2. Create task title
+        // Create task title
         const title = document.createElement("span");
 
         title.textContent = " " + task.title + " ";
@@ -206,6 +211,88 @@ async function loadTasks() {
 
         urgency.textContent =
             "Urgency: " + task.urgency;
+
+        //click deadline to edit FUNCTION
+        deadline.addEventListener("click", () => {
+
+            const input = document.createElement("input");
+            input.type = "datetime-local";
+
+            // Convert database timestamp into local datetime format
+            const date = new Date(task.deadline);
+            const localDate = new Date(
+                date.getTime() - date.getTimezoneOffset() * 60000
+            ).toISOString().slice(0, 16);
+            input.value = localDate;
+
+            li.replaceChild(input, deadline);
+
+            input.focus();
+
+        async function saveDeadline() {
+            const newDeadline = input.value;
+            if (newDeadline === "") {
+                alert("Please select a deadline!");
+                loadTasks();
+                return;
+                }
+            const { error } = await supabaseClient
+                .from("tasks")
+                .update({
+                    deadline: new Date(newDeadline).toISOString()
+            })
+            .eq("id", task.id);
+
+            if (error) {
+                    alert(error.message);
+                }
+
+            loadTasks();
+        }
+        input.addEventListener("change", saveDeadline);
+        input.addEventListener("blur", saveDeadline);
+
+    });
+
+
+        //click urgency to edit FUNCTION
+        
+        urgency.addEventListener("click", () => {
+
+            const select = document.createElement("select");
+            const urgencyOptions = ["Low", "Medium", "High"];
+
+            urgencyOptions.forEach(option => {
+                const opt = document.createElement("option");
+                opt.value = option;
+                opt.textContent = option;
+                select.appendChild(opt);
+            });
+
+        select.value = task.urgency;
+
+        li.replaceChild(select, urgency);
+        select.focus();
+
+        async function saveUrgency() {
+
+            const newUrgency = select.value;
+            const { error } = await supabaseClient
+                .from("tasks")
+                .update({
+                    urgency: newUrgency
+                })
+                .eq("id", task.id);
+
+            if (error) {
+                alert(error.message);
+            }
+            loadTasks();
+        }
+
+        select.addEventListener("change", saveUrgency);
+        select.addEventListener("blur", saveUrgency);
+    });
 
 
         // Click title to edit
@@ -274,12 +361,12 @@ async function loadTasks() {
 
         });
 
-        // 3. CHECKBOX EVENT
+        //CHECKBOX EVENT
         checkbox.addEventListener("change", () => {
             updateTask(task.id, checkbox.checked);
         });
 
-        // 4. CREATE DELETE BUTTON
+        //CREATE DELETE BUTTON
         const deleteBtn = document.createElement("button");
 
         deleteBtn.textContent = "Delete";
@@ -288,7 +375,7 @@ async function loadTasks() {
             deleteTask(task.id);
         });
 
-        // 5. ADD ELEMENTS TO LIST
+        //ADD ELEMENTS TO LIST
         li.appendChild(checkbox);
         li.appendChild(title);
         li.appendChild(createdAt);
