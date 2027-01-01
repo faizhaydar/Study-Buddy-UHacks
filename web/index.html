@@ -7,10 +7,13 @@
         /* Calendar container */
         .timetable-container {
             width: 100%;
+            max-height: 450px;
+            overflow-y: auto;
             overflow-x: auto;
             background: #0b1220;
             padding: 12px;
             border-radius: 10px;
+            box-sizing: border-box;
         }
 
         /* Calendar grid */
@@ -249,8 +252,6 @@
               <option value="Wednesday">Wednesday</option>
               <option value="Thursday">Thursday</option>
               <option value="Friday">Friday</option>
-              <option value="Saturday">Saturday</option>
-              <option value="Sunday">Sunday</option>
               </select>
 
               <label>Start Time:</label>

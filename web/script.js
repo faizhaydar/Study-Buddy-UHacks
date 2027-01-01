@@ -814,7 +814,6 @@ async function loadClassTable() {
 function openEditForm(classItem) {
 
     editingClassId = classItem.id;
-
     editSubjectInput.value = classItem.subject;
     editDayInput.value = classItem.day;
     editStartTimeInput.value = classItem.start_time.slice(0, 5);
