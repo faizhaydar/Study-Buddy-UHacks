@@ -3,6 +3,77 @@
 <html>
 <head>
     <title>My Task Manager</title>
+    <style>
+        /* Calendar container */
+        .timetable-container {
+            width: 100%;
+            overflow-x: auto;
+            background: #0b1220;
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        /* Calendar grid */
+        .week-calendar {
+            display: grid;
+            grid-template-columns: 70px repeat(5, minmax(150px, 1fr));
+            grid-template-rows: 45px repeat(19, 42px);
+            min-width: 850px;
+            position: relative;
+            color: white;
+            background: #0b1220;
+        }
+
+        .calendar-cell {
+            border-right: 1px solid #334155;
+            border-bottom: 1px solid #334155;
+            box-sizing: border-box;
+        }
+
+        .day-heading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aabbd0;
+            font-size: 16px;
+            border-bottom: 1px solid #475569;
+        }
+
+        .time-label {
+            display: flex;
+            justify-content: center;
+            padding-top: 4px;
+            color: #aabbd0;
+            font-size: 13px;
+        }
+
+        .class-card {
+            margin: 3px;
+            padding: 10px;
+            border-radius: 10px;
+            background: #1c4050;
+            color: white;
+            overflow: hidden;
+            z-index: 2;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .class-card h4 {
+            margin: 3px 0 8px;
+            color: #65d9e8;
+            font-size: 16px;
+        }
+
+        .class-card p {
+            margin: 4px 0;
+        }
+
+        .class-card .class-time {
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+    </style>
 </head>
 
 <body>
@@ -58,28 +129,33 @@
               <label>Subject:</label>
               <input id="subjectInput" type="text"
                      placeholder="e.g. Engineering Mathematics">
+
               <label>Day:</label>
+              <select id="dayInput">
+                     <option value="">Select a day</option>
+                     <option value="Monday">Monday</option>
+                     <option value="Tuesday">Tuesday</option>
+                     <option value="Wednesday">Wednesday</option>
+                     <option value="Thursday">Thursday</option>
+                     <option value="Friday">Friday</option>
+                     <option value="Saturday">Saturday</option>
+                     <option value="Sunday">Sunday</option>
+              </select>
 
-       <select id="dayInput">
-              <option value="">Select a day</option>
-              <option value="Monday">Monday</option>
-              <option value="Tuesday">Tuesday</option>
-              <option value="Wednesday">Wednesday</option>
-              <option value="Thursday">Thursday</option>
-              <option value="Friday">Friday</option>
-              <option value="Saturday">Saturday</option>
-              <option value="Sunday">Sunday</option>
-       </select>
+              <label>Start Time:</label>
+                     <input id="startTimeInput" type="time">
+              <label>End Time:</label>
+                     <input id="endTimeInput" type="time">
 
-       <label>Start Time:</label>
-              <input id="startTimeInput" type="time">
-       <label>End Time:</label>
-              <input id="endTimeInput" type="time">
+              <label>Place:</label>
+              <input id="placeInput" type="text" placeholder="e.g. The Arc">
 
-       <button id="addClassBtn">Add Class</button>
+              <button id="addClassBtn">Add Class</button>
 
        <h3>My Weekly Schedule</h3>
-              <div id="timetableList"></div>
+              <div class="timetable-container">
+              <div id="timetableList" class="week-calendar"></div>
+              </div>
 
         <hr>
 

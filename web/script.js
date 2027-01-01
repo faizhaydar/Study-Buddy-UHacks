@@ -22,23 +22,29 @@ console.log("Supabase connected!")
 //  GET HTML ELEMENTS 
 // ==========================================
 
-
+// authentication elements
 const authSection = document.getElementById("authSection");
 const dashboard = document.getElementById("dashboard");
-
 const welcome = document.getElementById("welcome");
-
 const signupBtn = document.getElementById("signupBtn");
 const loginBtn = document.getElementById("loginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
+// task elements
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
-
 const deadlineInput = document.getElementById("deadlineInput");
 const urgencyInput = document.getElementById("urgencyInput");
 
+// timetable elements
+const subjectInput = document.getElementById("subjectInput");
+const dayInput = document.getElementById("dayInput");
+const startTimeInput = document.getElementById("startTimeInput");
+const endTimeInput = document.getElementById("endTimeInput");
+const addClassBtn = document.getElementById("addClassBtn");
+const timetableList = document.getElementById("timetableList");
+const placeInput = document.getElementById("placeInput");
 let currentUser = null;
 
 
@@ -506,8 +512,9 @@ addClassBtn.addEventListener("click", async () => {
     const day = dayInput.value;
     const startTime = startTimeInput.value;
     const endTime = endTimeInput.value;
+    const place = placeInput.value.trim();
 
-    if (!subject || !day || !startTime || !endTime) {
+    if (!subject || !day || !startTime || !endTime || !place) {
         alert("Please fill in all fields!");
         return;
     }
@@ -524,7 +531,8 @@ addClassBtn.addEventListener("click", async () => {
             day: day,
             start_time: startTime,
             end_time: endTime,
-            user_id: currentUser.id
+            user_id: currentUser.id,
+            place: place
         });
 
     if (error) {
@@ -542,70 +550,6 @@ addClassBtn.addEventListener("click", async () => {
 });
 
 //========================================================
-// LOAD TIME TABLE
-//========================================================
-
-async function loadTimeTable() {
-
-    const { data, error } = await supabaseClient
-        .from("time_table")
-        .select("*")
-        .eq("user_id", currentUser.id);
-
-    if (error) {
-        alert(error.message);
-        return;
-    }
-
-    timetableList.innerHTML = "";
-
-    const dayOrder = [
-        "Monday", "Tuesday", "Wednesday",
-        "Thursday", "Friday", "Saturday", "Sunday"
-    ];
-
-    data.sort((a, b) => {
-
-        const dayDifference =
-            dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day);
-
-        if (dayDifference !== 0) {
-            return dayDifference;
-        }
-
-        return a.start_time.localeCompare(b.start_time);
-    });
-
-    data.forEach(classItem => {
-
-        const classDiv = document.createElement("div");
-
-        const subject = document.createElement("h4");
-        subject.textContent = classItem.subject;
-
-        const day = document.createElement("p");
-        day.textContent = "Day: " + classItem.day;
-
-        const time = document.createElement("p");
-        time.textContent =
-            "Time: " + classItem.start_time + " - " + classItem.end_time;
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.textContent = "Delete";
-
-        deleteBtn.addEventListener("click", () => {
-            deleteClass(classItem.id);
-        });
-
-        classDiv.appendChild(subject);
-        classDiv.appendChild(day);
-        classDiv.appendChild(time);
-        classDiv.appendChild(deleteBtn);
-
-        timetableList.appendChild(classDiv);
-    });
-}
-//========================================================
 // DELETE CLASS
 //========================================================
 
@@ -621,4 +565,156 @@ async function deleteClass(classId) {
     } else {
         loadTimeTable();
     }
+}
+
+
+//========================================================
+// LOAD TIME TABLE
+//========================================================
+
+
+async function loadTimeTable() {
+
+    const { data, error } = await supabaseClient
+        .from("time_table")
+        .select("*")
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    timetableList.innerHTML = "";
+
+    //Define  calendar days
+    const days = [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+    ];
+
+    // Define calendar time range
+    const startHour = 8;
+    const startMinute = 30;
+
+    const endHour = 18;
+    const endMinute = 0;
+
+    const slotMinutes = 30;
+
+    const startOfDay = startHour * 60 + startMinute;
+    const endOfDay = endHour * 60 + endMinute;
+
+    const totalSlots = (endOfDay - startOfDay) / slotMinutes;
+
+    // Create day headings
+    const emptyCorner = document.createElement("div");
+    timetableList.appendChild(emptyCorner);
+
+    days.forEach((day, index) => {
+
+        const heading = document.createElement("div");
+
+        heading.className = "day-heading";
+        heading.style.gridColumn = index + 2;
+        heading.style.gridRow = 1;
+        heading.textContent = day.slice(0, 3);
+
+        timetableList.appendChild(heading);
+    });
+
+    // Create time labels and grid cells
+    for (let i = 0; i < totalSlots; i++) {
+
+        const currentMinutes = startOfDay + i * slotMinutes;
+
+        const hours = Math.floor(currentMinutes / 60);
+        const minutes = currentMinutes % 60;
+
+        const timeLabel = document.createElement("div");
+
+        timeLabel.className = "time-label";
+        timeLabel.style.gridColumn = 1;
+        timeLabel.style.gridRow = i + 2;
+
+        timeLabel.textContent =
+            String(hours).padStart(2, "0") +
+            String(minutes).padStart(2, "0");
+
+        timetableList.appendChild(timeLabel);
+
+        // Create background cells for each weekday
+        days.forEach((day, index) => {
+
+            const cell = document.createElement("div");
+
+            cell.className = "calendar-cell";
+            cell.style.gridColumn = index + 2;
+            cell.style.gridRow = i + 2;
+
+            timetableList.appendChild(cell);
+        });
+    }
+
+    //  Display classes
+    data.forEach(classItem => {
+
+        const dayIndex = days.indexOf(classItem.day);
+
+        // Ignore weekends 
+        if (dayIndex === -1) return;
+
+        // Convert database time into minutes
+        const [startH, startM] =
+            classItem.start_time.split(":").map(Number);
+
+        const [endH, endM] =
+            classItem.end_time.split(":").map(Number);
+
+        const classStart = startH * 60 + startM;
+        const classEnd = endH * 60 + endM;
+
+        // Calculate calendar position
+        const visibleStart = Math.max(classStart, startOfDay);
+        const visibleEnd = Math.min(classEnd, endOfDay);
+
+        if (visibleEnd <= visibleStart) return;
+
+        const startSlot =
+            Math.floor((visibleStart - startOfDay) / slotMinutes);
+
+        const endSlot =
+            Math.ceil((visibleEnd - startOfDay) / slotMinutes);
+
+        // Create class card
+        const classDiv = document.createElement("div");
+
+        classDiv.className = "class-card";
+
+        classDiv.style.gridColumn = dayIndex + 2;
+        classDiv.style.gridRow =
+            `${startSlot + 2} / ${endSlot + 2}`;
+
+        const subject = document.createElement("h4");
+        subject.textContent = classItem.subject;
+
+        const time = document.createElement("p");
+        time.className = "class-time";
+
+        time.textContent =
+            classItem.start_time.slice(0, 5) +
+            " - " +
+            classItem.end_time.slice(0, 5);
+        const place = document.createElement("p");
+        place.textContent = classItem.place || "Location not specified";
+
+        classDiv.appendChild(subject);
+        classDiv.appendChild(time);
+        classDiv.appendChild(place);
+        timetableList.appendChild(classDiv);
+    });
+
 }
