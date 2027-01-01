@@ -1,3 +1,8 @@
+// *****************************************************************************
+//  GENERAL
+// *****************************************************************************
+
+
 // ==========================================
 //  CONNECTION TO SUPABASE (DO NOT CHANGE THIS PART)
 // ==========================================
@@ -37,6 +42,9 @@ const urgencyInput = document.getElementById("urgencyInput");
 let currentUser = null;
 
 
+// *********************************************************
+//  AUTHENTICATION FUNCTIONS
+// *********************************************************
 
 // ==========================================
 //  SIGN UP
@@ -113,6 +121,62 @@ function showDashboard() {
         "Welcome, " + displayName;
 
 }
+
+//==========================================================
+//LOGOUT FUNCTION 
+//===========================================================
+logoutBtn.addEventListener("click", async () => {
+
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        alert(error.message);
+    } else {
+        currentUser = null;
+
+        dashboard.hidden = true;
+        authSection.hidden = false;
+
+        taskList.innerHTML = "";
+        alert("You have logged out!");
+    }
+
+});
+//==============================================================
+// SAVE CURRENT PAGE (DO NOT CHANGE THIS PART)
+//==============================================================
+supabaseClient.auth.onAuthStateChange((event, session) => {
+
+    currentUser = session?.user ?? null;
+
+    if (currentUser) {
+
+        showDashboard();
+
+        // Load tasks after the authentication callback
+        setTimeout(() => {
+            loadTasks();
+            loadTimeTable();
+        }, 0);
+
+    } else {
+
+        dashboard.hidden = true;
+        authSection.hidden = false;
+
+        taskList.innerHTML = "";
+
+    }
+
+});
+
+
+
+
+// *********************************************************
+// TASK MANAGEMENT FUNCTIONS
+// *********************************************************
+
 
 //========================================================
 // ADD TASK
@@ -429,55 +493,132 @@ async function deleteTask(taskId) {
 }
 
 
-//==========================================================
-//LOGOUT FUNCTION 
-//===========================================================
-logoutBtn.addEventListener("click", async () => {
+//*************************************************************
+// TIME TABLE MANAGEMENT FUNCTIONS
+//*************************************************************
 
-    const { error } = await supabaseClient.auth.signOut();
+//========================================================
+// ADD CLASS
+//========================================================
+addClassBtn.addEventListener("click", async () => {
+
+    const subject = subjectInput.value.trim();
+    const day = dayInput.value;
+    const startTime = startTimeInput.value;
+    const endTime = endTimeInput.value;
+
+    if (!subject || !day || !startTime || !endTime) {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    if (endTime <= startTime) {
+        alert("End time must be later than start time!");
+        return;
+    }
+
+    const { error } = await supabaseClient
+        .from("time_table")
+        .insert({
+            subject: subject,
+            day: day,
+            start_time: startTime,
+            end_time: endTime,
+            user_id: currentUser.id
+        });
 
     if (error) {
         alert(error.message);
     } else {
-        currentUser = null;
+        alert("Class added successfully!");
 
-        dashboard.hidden = true;
-        authSection.hidden = false;
+        subjectInput.value = "";
+        dayInput.value = "";
+        startTimeInput.value = "";
+        endTimeInput.value = "";
 
-        taskList.innerHTML = "";
-        alert("You have logged out!");
+        loadTimeTable();
     }
-
 });
 
+//========================================================
+// LOAD TIME TABLE
+//========================================================
 
-//==============================================================
-// SAVE CURRENT PAGE (DO NOT CHANGE THIS PART)
-//================================================================
+async function loadTimeTable() {
 
-// update the currentUser variable whenever the authentication state changes
-//Fungsi yang ngebuat meski user keluar dari page, loginnya tetep kesimpen.
-//Jadi user langsung bisa ngeliat halaman tasknya
-supabaseClient.auth.onAuthStateChange((event, session) => {
+    const { data, error } = await supabaseClient
+        .from("time_table")
+        .select("*")
+        .eq("user_id", currentUser.id);
 
-    currentUser = session?.user ?? null;
+    if (error) {
+        alert(error.message);
+        return;
+    }
 
-    if (currentUser) {
+    timetableList.innerHTML = "";
 
-        showDashboard();
+    const dayOrder = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday", "Sunday"
+    ];
 
-        // Load tasks after the authentication callback
-        setTimeout(() => {
-            loadTasks();
-        }, 0);
+    data.sort((a, b) => {
 
+        const dayDifference =
+            dayOrder.indexOf(a.day) - dayOrder.indexOf(b.day);
+
+        if (dayDifference !== 0) {
+            return dayDifference;
+        }
+
+        return a.start_time.localeCompare(b.start_time);
+    });
+
+    data.forEach(classItem => {
+
+        const classDiv = document.createElement("div");
+
+        const subject = document.createElement("h4");
+        subject.textContent = classItem.subject;
+
+        const day = document.createElement("p");
+        day.textContent = "Day: " + classItem.day;
+
+        const time = document.createElement("p");
+        time.textContent =
+            "Time: " + classItem.start_time + " - " + classItem.end_time;
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", () => {
+            deleteClass(classItem.id);
+        });
+
+        classDiv.appendChild(subject);
+        classDiv.appendChild(day);
+        classDiv.appendChild(time);
+        classDiv.appendChild(deleteBtn);
+
+        timetableList.appendChild(classDiv);
+    });
+}
+//========================================================
+// DELETE CLASS
+//========================================================
+
+async function deleteClass(classId) {
+
+    const { error } = await supabaseClient
+        .from("time_table")
+        .delete()
+        .eq("id", classId);
+
+    if (error) {
+        alert(error.message);
     } else {
-
-        dashboard.hidden = true;
-        authSection.hidden = false;
-
-        taskList.innerHTML = "";
-
+        loadTimeTable();
     }
-
-});
+}

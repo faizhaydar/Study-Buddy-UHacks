@@ -47,16 +47,43 @@
     <!-- DASHBOARD SECTION -->
     <div id="dashboard" hidden>
 
-        <h1>My Dashboard</h1>
+       <h1>My Dashboard</h1>
+       <p id="welcome"></p>
+       <button id="logoutBtn">Logout</button>
 
-        <p id="welcome"></p>
+       <hr>
+       <!-- Timetable section -->
+       <h2>My Timetable</h2>
+       <h3>Add a Class</h3>
+              <label>Subject:</label>
+              <input id="subjectInput" type="text"
+                     placeholder="e.g. Engineering Mathematics">
+              <label>Day:</label>
 
-        <button id="logoutBtn">Logout</button>
+       <select id="dayInput">
+              <option value="">Select a day</option>
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+       </select>
+
+       <label>Start Time:</label>
+              <input id="startTimeInput" type="time">
+       <label>End Time:</label>
+              <input id="endTimeInput" type="time">
+
+       <button id="addClassBtn">Add Class</button>
+
+       <h3>My Weekly Schedule</h3>
+              <div id="timetableList"></div>
 
         <hr>
 
-        
-       <!-- ADD TASK -->
+       <!-- Task Section -->
        <input
               id="taskInput"
               type="text"
