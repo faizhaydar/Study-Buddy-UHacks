@@ -47,6 +47,19 @@ const timetableList = document.getElementById("timetableList");
 const placeInput = document.getElementById("placeInput");
 let currentUser = null;
 
+//table elements
+const classTableBody = document.getElementById("classTableBody");
+const editClassForm = document.getElementById("editClassForm");
+const editSubjectInput = document.getElementById("editSubjectInput");
+const editDayInput = document.getElementById("editDayInput");
+const editStartTimeInput = document.getElementById("editStartTimeInput");
+const editEndTimeInput = document.getElementById("editEndTimeInput");
+const editPlaceInput =  document.getElementById("editPlaceInput");
+const saveClassBtn = document.getElementById("saveClassBtn");
+const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+let editingClassId = null;
+
 
 // *********************************************************
 //  AUTHENTICATION FUNCTIONS
@@ -97,21 +110,13 @@ loginBtn.addEventListener("click", async () => {
     const email = document.getElementById("loginEmail").value;
     const password = document.getElementById("loginPassword").value;
 
-    const { data, error } =
-        await supabaseClient.auth.signInWithPassword({
-            email: email, // Nanti coba tambahin google OAuth
-            password: password
-        });
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
 
     if (error) {
         alert(error.message);
-    } else {
-        alert("Login successful!");
-
-        currentUser = data.user;
-
-        showDashboard();
-        loadTasks();
     }
     
 
@@ -159,10 +164,10 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
 
         showDashboard();
 
-        // Load tasks after the authentication callback
         setTimeout(() => {
             loadTasks();
             loadTimeTable();
+            loadClassTable();
         }, 0);
 
     } else {
@@ -171,6 +176,11 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
         authSection.hidden = false;
 
         taskList.innerHTML = "";
+        timetableList.innerHTML = "";
+        classTableBody.innerHTML = "";
+
+        editClassForm.hidden = true;
+        editingClassId = null;
 
     }
 
@@ -298,7 +308,7 @@ async function loadTasks() {
             li.replaceChild(input, deadline);
 
             input.focus();
-
+        
         async function saveDeadline() {
             const newDeadline = input.value;
             if (newDeadline === "") {
@@ -544,8 +554,10 @@ addClassBtn.addEventListener("click", async () => {
         dayInput.value = "";
         startTimeInput.value = "";
         endTimeInput.value = "";
+        placeInput.value = "";
 
         loadTimeTable();
+        loadClassTable();
     }
 });
 
@@ -555,16 +567,29 @@ addClassBtn.addEventListener("click", async () => {
 
 async function deleteClass(classId) {
 
+    const confirmation = confirm(
+        "Are you sure you want to delete this class?"
+    );
+
+    if (!confirmation) return;
+
     const { error } = await supabaseClient
         .from("time_table")
         .delete()
-        .eq("id", classId);
+        .eq("id", classId)
+        .eq("user_id", currentUser.id);
 
     if (error) {
+
         alert(error.message);
+
     } else {
+
         loadTimeTable();
+        loadClassTable();
+
     }
+
 }
 
 
@@ -718,3 +743,221 @@ async function loadTimeTable() {
     });
 
 }
+
+async function editClass(classItem) {
+
+    // Ask user for new information
+    const newSubject = prompt(
+        "Enter subject:",
+        classItem.subject
+    );
+
+    if (newSubject === null) return;
+
+    const newDay = prompt(
+        "Enter day (Monday-Friday):",
+        classItem.day
+    );
+
+    if (newDay === null) return;
+
+    const newStartTime = prompt(
+        "Enter start time (HH:MM):",
+        classItem.start_time.slice(0, 5)
+    );
+
+    if (newStartTime === null) return;
+
+    const newEndTime = prompt(
+        "Enter end time (HH:MM):",
+        classItem.end_time.slice(0, 5)
+    );
+
+    if (newEndTime === null) return;
+
+    const newPlace = prompt(
+        "Enter classroom / location:",
+        classItem.place || ""
+    );
+
+    if (newPlace === null) return;
+
+    // Validation
+    const validDays = [
+        "Monday", "Tuesday", "Wednesday",
+        "Thursday", "Friday", "Saturday", "Sunday"
+    ];
+
+    if (!newSubject.trim() ||
+        !validDays.includes(newDay) ||
+        !newStartTime ||
+        !newEndTime) {
+
+        alert("Please enter valid information!");
+        return;
+    }
+
+    if (newEndTime <= newStartTime) {
+        alert("End time must be later than start time!");
+        return;
+    }
+
+    // Update Supabase
+    const { error } = await supabaseClient
+        .from("time_table")
+        .update({
+            subject: newSubject.trim(),
+            day: newDay,
+            start_time: newStartTime,
+            end_time: newEndTime,
+            place: newPlace.trim()
+        })
+        .eq("id", classItem.id)
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert(error.message);
+    } else {
+        alert("Class updated successfully!");
+        loadTimeTable();
+        loadClassTable();
+    }
+}
+
+
+async function loadClassTable() {
+
+    const { data, error } = await supabaseClient
+        .from("time_table")
+        .select("*")
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+        alert(error.message);
+        return;
+    }
+
+    classTableBody.innerHTML = "";
+
+    data.forEach(classItem => {
+
+        const row = document.createElement("tr");
+
+        const subject = document.createElement("td");
+        subject.textContent = classItem.subject;
+
+        const day = document.createElement("td");
+        day.textContent = classItem.day;
+
+        const startTime = document.createElement("td");
+        startTime.textContent = classItem.start_time.slice(0, 5);
+
+        const endTime = document.createElement("td");
+        endTime.textContent = classItem.end_time.slice(0, 5);
+
+        const place = document.createElement("td");
+        place.textContent = classItem.place || "-";
+
+        const actions = document.createElement("td");
+
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.className = "edit-btn";
+
+        editBtn.addEventListener("click", () => {
+            openEditForm(classItem);
+        });
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
+
+        deleteBtn.addEventListener("click", () => {
+            deleteClass(classItem.id);
+        });
+
+        actions.appendChild(editBtn);
+        actions.appendChild(deleteBtn);
+
+        row.appendChild(subject);
+        row.appendChild(day);
+        row.appendChild(startTime);
+        row.appendChild(endTime);
+        row.appendChild(place);
+        row.appendChild(actions);
+
+        classTableBody.appendChild(row);
+    });
+}
+
+
+function openEditForm(classItem) {
+
+    editingClassId = classItem.id;
+
+    editSubjectInput.value = classItem.subject;
+    editDayInput.value = classItem.day;
+    editStartTimeInput.value = classItem.start_time.slice(0, 5);
+    editEndTimeInput.value = classItem.end_time.slice(0, 5);
+    editPlaceInput.value = classItem.place || "";
+
+    editClassForm.hidden = false;
+}
+
+
+cancelEditBtn.addEventListener("click", () => {
+
+    editClassForm.hidden = true;
+    editingClassId = null;
+
+});
+
+saveClassBtn.addEventListener("click", async () => {
+
+    const subject = editSubjectInput.value.trim();
+    const day = editDayInput.value;
+    const startTime = editStartTimeInput.value;
+    const endTime = editEndTimeInput.value;
+    const place = editPlaceInput.value.trim();
+
+    // Validate input
+    if (!subject || !day || !startTime || !endTime || !place) {
+        alert("Please fill in all fields!");
+        return;
+    }
+
+    if (endTime <= startTime) {
+        alert("End time must be later than start time!");
+        return;
+    }
+
+    // Update database
+    const { error } = await supabaseClient
+        .from("time_table")
+        .update({
+            subject: subject,
+            day: day,
+            start_time: startTime,
+            end_time: endTime,
+            place: place
+        })
+        .eq("id", editingClassId)
+        .eq("user_id", currentUser.id);
+
+    if (error) {
+
+        alert(error.message);
+
+    } else {
+
+        alert("Class updated successfully!");
+
+        editClassForm.hidden = true;
+        editingClassId = null;
+
+        loadTimeTable();
+        loadClassTable();
+
+    }
+
+});

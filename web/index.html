@@ -73,6 +73,64 @@
             color: #cbd5e1;
             font-size: 12px;
         }
+
+        .class-card button {
+            border: none;
+            padding: 5px 10px;
+            margin: 5px 4px 0 0;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+       
+       .class-table-container {
+              width: 100%;
+              overflow-x: auto;
+              margin-top: 15px;
+       }
+
+       #classTable {
+              width: 100%;
+              border-collapse: collapse;
+              min-width: 650px;
+       }
+
+       #classTable th,
+       #classTable td {
+              border: 1px solid #334155;
+              padding: 12px;
+              text-align: left;
+       }
+
+       #classTable th {
+              background: #1c4050;
+              color: white;
+       }
+
+       #classTable td {
+              background: #0b1220;
+              color: white;
+       }
+
+       .edit-btn {
+              background: #2563eb;
+              color: white;
+              border: none;
+              padding: 6px 12px;
+              cursor: pointer;
+              border-radius: 5px;
+       }
+
+       .delete-btn {
+              background: #dc2626;
+              color: white;
+              border: none;
+              padding: 6px 12px;
+              cursor: pointer;
+              border-radius: 5px;
+       }
+
+        
     </style>
 </head>
 
@@ -156,6 +214,59 @@
               <div class="timetable-container">
               <div id="timetableList" class="week-calendar"></div>
               </div>
+       <h3>Manage Existing Classes</h3>
+
+<div class="class-table-container">
+    <table id="classTable">
+        <thead>
+            <tr>
+                <th>Subject</th>
+                <th>Day</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Place</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="classTableBody">
+        </tbody>
+    </table>
+</div>
+
+<!-- Edit Class Form -->
+<div id="editClassForm" hidden>
+
+       <h3>Edit Class</h3>
+
+       <label>Subject:</label>
+       <input id="editSubjectInput" type="text">
+
+       <label>Day:</label>
+       <select id="editDayInput">
+              <option value="Monday">Monday</option>
+              <option value="Tuesday">Tuesday</option>
+              <option value="Wednesday">Wednesday</option>
+              <option value="Thursday">Thursday</option>
+              <option value="Friday">Friday</option>
+              <option value="Saturday">Saturday</option>
+              <option value="Sunday">Sunday</option>
+              </select>
+
+              <label>Start Time:</label>
+              <input id="editStartTimeInput" type="time">
+
+              <label>End Time:</label>
+              <input id="editEndTimeInput" type="time">
+
+              <label>Place:</label>
+              <input id="editPlaceInput" type="text">
+
+              <button id="saveClassBtn">Save Changes</button>
+              <button id="cancelEditBtn">Cancel</button>
+
+
+       </div>
 
         <hr>
 
