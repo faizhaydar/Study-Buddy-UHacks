@@ -9,42 +9,106 @@
 <body>
 
     <!-- AUTHENTICATION SECTION -->
-    <div id="authSection">
+    
+    <div id="authSection" class="auth-page">
 
-        <h1>Study Buddy</h1>
+       <header class="auth-header">
+              <h1 class="brand">StudyBuddy.</h1>
+              <p>Your academic companion</p>
+       </header>
 
-        <h2>Sign Up</h2>
+       <main class="auth-container">
 
-        <input id="signupName"
-               type="text"
-               placeholder="Name">
-               
-        <input id="signupEmail"
-               type="email"
-               placeholder="Email">
+              <section class="auth-card">
 
-        <input id="signupPassword"
-               type="password"
-               placeholder="Password">
+              <!-- LOGIN SECTION -->
+              <div id="loginSection">
 
-        <button id="signupBtn">Sign Up</button>
+                     <div class="auth-heading">
+                     <h2>Welcome back!</h2>
+                     <p>Ready to make today productive?</p>
+                     </div>
 
+                     <h3>Log In</h3>
 
-        <h2>Login</h2>
+                     <div class="form-group">
+                     <label for="loginEmail">Email address</label>
+                     <input id="loginEmail"
+                            type="email"
+                            placeholder="Enter your email">
+                     </div>
 
-        <input id="loginEmail"
-               type="email"
-               placeholder="Email">
+                     <div class="form-group">
+                     <label for="loginPassword">Password</label>
+                     <input id="loginPassword"
+                            type="password"
+                            placeholder="Enter your password">
+                     </div>
 
-        <input id="loginPassword"
-               type="password"
-               placeholder="Password">
+                     <button id="loginBtn" class="primary-btn">
+                     Log In
+                     </button>
 
-        <button id="loginBtn">Login</button>
+                     <p class="auth-switch">
+                     Haven't created an account?
+                     <button type="button" id="showSignupBtn">
+                            Create now
+                     </button>
+                     </p>
+
+              </div>
+
+              <!-- SIGN UP SECTION -->
+              <div id="signupSection" hidden>
+
+                     <div class="auth-heading">
+                     <h2>Create your account!</h2>
+                     <p>Let's start organizing your academic life.</p>
+                     </div>
+
+                     <h3>Sign Up</h3>
+
+                     <div class="form-group">
+                     <label for="signupName">Your name</label>
+                     <input id="signupName"
+                            type="text"
+                            placeholder="Enter your name">
+                     </div>
+
+                     <div class="form-group">
+                     <label for="signupEmail">Email address</label>
+                     <input id="signupEmail"
+                            type="email"
+                            placeholder="Enter your email">
+                     </div>
+
+                     <div class="form-group">
+                     <label for="signupPassword">Password</label>
+                     <input id="signupPassword"
+                            type="password"
+                            placeholder="Create a password">
+                     </div>
+
+                     <button id="signupBtn" class="primary-btn">
+                     Create Account
+                     </button>
+
+                     <p class="auth-switch">
+                     Already have an account?
+                     <button type="button" id="showLoginBtn">
+                            Log in
+                     </button>
+                     </p>
+
+              </div>
+
+              </section>
+
+       </main>
 
     </div>
 
-
+    
     <!-- DASHBOARD SECTION -->
     <div id="dashboard" hidden>
 

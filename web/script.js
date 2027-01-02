@@ -1069,3 +1069,26 @@ disconnectDeviceBtn.addEventListener(
     "click",
     disconnectDevice
 );
+
+
+// ==========================================
+// LOGIN AND SIGNUP TOGGLE
+// ==========================================
+
+const loginSection = document.getElementById("loginSection");
+const signupSection = document.getElementById("signupSection");
+
+const showSignupBtn = document.getElementById("showSignupBtn");
+const showLoginBtn = document.getElementById("showLoginBtn");
+
+// Show Sign Up
+showSignupBtn.addEventListener("click", () => {
+    loginSection.hidden = true;
+    signupSection.hidden = false;
+});
+
+// Show Login
+showLoginBtn.addEventListener("click", () => {
+    signupSection.hidden = true;
+    loginSection.hidden = false;
+});
