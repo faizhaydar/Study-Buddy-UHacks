@@ -169,9 +169,12 @@ body {
 }
 
 .brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
     color: var(--primary);
-    font-size: 32px;
+    font-size: 36px;
     margin: 0;
+    letter-spacing: -1px;
 }
 
 .auth-header p {
@@ -197,22 +200,26 @@ body {
 
 .auth-heading {
     margin-bottom: 28px;
+    text-align: center;
 }
 
 .auth-heading h2 {
     font-size: 27px;
     margin: 0 0 10px;
+    margin-bottom: 5px;
 }
 
 .auth-heading p {
     color: var(--text-muted);
+    margin-top: 0;
     line-height: 1.5;
     font-size: 14px;
 }
 
 .auth-card h3 {
-    font-size: 18px;
+    font-size: 20px;
     margin-bottom: 20px;
+    text-align: center;
 }
 
 .form-group {
