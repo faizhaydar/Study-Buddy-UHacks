@@ -22,9 +22,6 @@ const supabaseClient = window.supabase.createClient(
 let serialPort = null;
 let serialWriter = null;
 
-const deviceStatus =
-    document.getElementById("deviceStatus");
-
 
 async function connectDevice() {
 
@@ -51,6 +48,7 @@ async function connectDevice() {
         connectDeviceBtn.disabled = true;
 
         alert("ESP32 connected successfully!");
+        updateDeviceStatus(true);
 
         // Send the latest data immediately
         await syncDeviceData();
@@ -64,6 +62,7 @@ async function connectDevice() {
     }
 }
 
+const connectDeviceBtn = document.getElementById("connectDeviceBtn"); // declare connectDeviceBtn here to avoid "undefined" error
 connectDeviceBtn.addEventListener("click", connectDevice);
 
 console.log("Supabase connected!")
@@ -108,7 +107,9 @@ const editPlaceInput =  document.getElementById("editPlaceInput");
 const saveClassBtn = document.getElementById("saveClassBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 
-
+//arduino elements
+const disconnectDeviceBtn =document.getElementById("disconnectDeviceBtn");
+const deviceStatus = document.getElementById("deviceStatus");
 let editingClassId = null;
 
 
@@ -1027,3 +1028,44 @@ async function syncDeviceData() {
     await sendToDevice(deviceData);
 
 }
+
+function updateDeviceStatus(connected) {
+
+    if (connected) {
+        // ESP32 is connected
+        connectDeviceBtn.hidden = true;
+        disconnectDeviceBtn.hidden = false;
+
+        deviceStatus.textContent = "ESP32 Connected!";
+    } 
+
+    else {
+        // ESP32 is disconnected
+        connectDeviceBtn.hidden = false;
+        disconnectDeviceBtn.hidden = true;
+
+        deviceStatus.textContent = "Device not connected";
+    }
+
+}
+
+async function disconnectDevice() {
+
+    if (serialWriter) {
+        serialWriter.releaseLock();
+        serialWriter = null;
+    }
+
+    if (serialPort) {
+        await serialPort.close();
+        serialPort = null;
+    }
+
+    updateDeviceStatus(false);
+
+}
+
+disconnectDeviceBtn.addEventListener(
+    "click",
+    disconnectDevice
+);
