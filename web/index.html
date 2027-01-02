@@ -13,117 +13,150 @@
     
     <div id="authSection" class="auth-page">
 
-       <header class="auth-header">
-              <h1 class="brand">StudyBuddy</h1>
-              <p>Your academic companion.</p>
+       <main class="auth-layout">
 
-              <!-- Robot Mascot -->
-              <div class="robot-mascot" role="img"
-                     aria-label="Cute StudyBuddy robot mascot">
+              <!-- LEFT: MASCOT PANEL -->
+              <section class="mascot-panel">
 
-                     <div class="robot-ear left-ear"></div>
-                     <div class="robot-ear right-ear"></div>
+                     <div class="liquid-orb orb-one"></div>
+                     <div class="liquid-orb orb-two"></div>
+                     <div class="liquid-orb orb-three"></div>
 
-                     <div class="robot-head">
-                       <div class="robot-face">
+                     <div class="mascot-content">
 
-                            <div class="robot-eyes">
-                              <span class="robot-eye"></span>
-                              <span class="robot-eye"></span>
+                            <div class="mascot-brand">
+                               <h1 class="brand">StudyBuddy</h1>
+                               <p>Your academic companion.</p>
                             </div>
 
-                            <div class="robot-mouth"></div>
+                            <!-- Robot mascot -->
+                            <div class="robot-mascot"
+                               role="img"
+                               aria-label="StudyBuddy robot mascot">
 
-                       </div>
+                               <div class="robot-ear left-ear"></div>
+                               <div class="robot-ear right-ear"></div>
+
+                               <div class="robot-head">
+                                   <div class="robot-face">
+
+                                    	<div class="robot-eyes">
+                                   			<span class="robot-eye"></span>
+                                   			<span class="robot-eye"></span>
+                                   		</div>
+
+                                   		<div class="robot-mouth"></div>
+
+                            		</div>
+                     			</div>
+
+                     		</div>
+
+                     		<div class="mascot-message">
+                     			<h2>A little buddy for your big goals.</h2>
+                     			<p>
+                            		Stay organized, stay motivated,
+                            		and make every study day count.
+                     			</p>
+                     		</div>
+
+              		</div>
+
+              </section>
+
+
+              <!-- RIGHT: AUTHENTICATION PANEL -->
+              <section class="auth-panel">
+
+              	<div class="auth-card">
+
+                     <!-- LOGIN -->
+                     <div id="loginSection">
+
+                     	<div class="auth-heading">
+                            <h2>Welcome back!</h2>
+                            <p>Ready to make today productive?</p>
+                     	</div>
+
+                     	<h3>Log In</h3>
+
+                     	<div class="form-group">
+                            <label for="loginEmail">Email address</label>
+                            <input id="loginEmail"
+                                   type="email"
+                                   placeholder="Enter your email">
+                     	</div>
+
+                     	<div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input id="loginPassword"
+                                   type="password"
+                                   placeholder="Enter your password">
+                     	</div>
+
+                     	<button id="loginBtn" class="primary-btn">
+                            Log In
+                    	 </button>
+
+                     	<p class="auth-switch">
+                            Haven't created an account?
+                            <button type="button" id="showSignupBtn">
+                                   Create now
+                            </button>
+                     	</p>
+
                      </div>
 
-              </div>
-       </header>
 
-       <main class="auth-container">
+                     <!-- SIGN UP -->
+                     <div id="signupSection" hidden>
 
-              <section class="auth-card">
+                     	<div class="auth-heading">
+                            <h2>Join StudyBuddy!</h2>
+                            <p>Let's organize your academic journey together.</p>
+                     	</div>
 
-              <!-- LOGIN SECTION -->
-              <div id="loginSection">
+                     	<h3>Create Account</h3>
 
-                     <div class="auth-heading">
-                     <h2>Welcome back!</h2>
-                     <p>Ready to make today productive?</p>
+                     	<div class="form-group">
+                            <label for="signupName">Your name</label>
+                            <input id="signupName"
+                                   type="text"
+                                   placeholder="Enter your name">
+                     	</div>
+
+                     	<div class="form-group">
+                            <label for="signupEmail">Email address</label>
+                            <input id="signupEmail"
+                                   type="email"
+                                   placeholder="Enter your email">
+                     	</div>
+
+                     	<div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input id="signupPassword"
+                                   type="password"
+                                   placeholder="Create a password">
+                     	</div>
+
+                    	<button id="signupBtn" class="primary-btn">
+                            Create Account
+                     	</button>
+
+                     	<p class="auth-switch">
+                            Already have an account?
+                            <button type="button" id="showLoginBtn">
+                                   Log in
+                            </button>
+                     	</p>
+
                      </div>
 
-                     <h3>Log In</h3>
+                </div>
 
-                     <div class="form-group">
-                     <label for="loginEmail">Email address</label>
-                     <input id="loginEmail"
-                            type="email"
-                            placeholder="Enter your email">
-                     </div>
-
-                     <div class="form-group">
-                     <label for="loginPassword">Password</label>
-                     <input id="loginPassword"
-                            type="password"
-                            placeholder="Enter your password">
-                     </div>
-
-                     <button id="loginBtn" class="primary-btn">
-                     Log In
-                     </button>
-
-                     <p class="auth-switch">
-                     Haven't created an account?
-                     <button type="button" id="showSignupBtn">
-                          Create now
-                     </button>
-                     </p>
-
-              </div>
-
-              <!-- SIGN UP SECTION -->
-              <div id="signupSection" hidden>
-
-                     <div class="auth-heading">
-                     <h2>Create your account!</h2>
-                     <p>Let's start organizing your academic life.</p>
-                     </div>
-
-                     <h3>Sign Up</h3>
-
-                     <div class="form-group">
-                     <label for="signupName">Name</label>
-                     <input id="signupName"
-                            type="text"
-                            placeholder="Enter your name">
-                     </div>
-
-                     <div class="form-group">
-                     <label for="signupEmail">Email address</label>
-                     <input id="signupEmail"
-                            type="email"
-                            placeholder="Enter your email">
-                     </div>
-
-                     <div class="form-group">
-                     <label for="signupPassword">Password</label>
-                     <input id="signupPassword"
-                            type="password"
-                            placeholder="Create a password">
-                     </div>
-
-                     <button id="signupBtn" class="primary-btn">
-                     Create Account
-                     </button>
-
-                     <p class="auth-switch">
-                     Already have an account?
-                     <button type="button" id="showLoginBtn">
-                            Log in
-                     </button>
-                     </p>
-
-              </div>
+              	<p class="auth-footer">
+                     Made for students, with a little help from your buddy.
+              	</p>
 
               </section>
 
