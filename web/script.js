@@ -79,6 +79,11 @@ const signupBtn = document.getElementById("signupBtn");
 const loginBtn = document.getElementById("loginBtn");
 const logoutBtn = document.getElementById("logoutBtn");
 
+// overview elements
+const pendingTaskCount = document.getElementById("pendingTaskCount");
+const completedTaskCount = document.getElementById("completedTaskCount");
+const totalClassCount = document.getElementById("totalClassCount");
+
 // task elements
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
@@ -305,6 +310,12 @@ async function loadTasks() {
         alert(error.message);
         return;
     }
+
+    const pending = data.filter(task => !task.completed).length;
+    const completed = data.filter(task => task.completed).length;
+
+    pendingTaskCount.textContent = pending;
+    completedTaskCount.textContent = completed;
 
     taskList.innerHTML = "";
 
@@ -662,6 +673,7 @@ async function loadTimeTable() {
         return;
     }
 
+    totalClassCount.textContent = data.length;
     timetableList.innerHTML = "";
 
     //Define  calendar days

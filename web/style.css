@@ -871,3 +871,538 @@ body {
         font-size: 38px;
     }
 }
+
+/* ==============================
+   DASHBOARD
+================================ */
+
+#dashboard {
+    min-height: 100vh;
+    background: #F4F7FB;
+    color: #26384A;
+    font-family: 'Outfit', sans-serif;
+}
+
+
+/* TOP NAVIGATION */
+
+.dashboard-topbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: rgba(255, 255, 255, 0.88);
+    border-bottom: 1px solid #E5EBF2;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.dashboard-logo {
+    color: #486B91;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.dashboard-nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.dashboard-nav a {
+    color: #687B90;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.dashboard-nav a:hover {
+    color: #547DA8;
+}
+
+.logout-btn {
+    border: 1px solid #D8E2ED;
+    background: white;
+    color: #526D8B;
+    border-radius: 12px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background: #EDF3F9;
+}
+
+
+/* MAIN LAYOUT */
+
+.dashboard-main {
+    width: min(1120px, 86%);
+    margin: 0 auto;
+    padding: 38px 0 70px;
+}
+
+
+/* WELCOME BANNER */
+
+.welcome-banner {
+    min-height: 220px;
+    padding: 35px 48px;
+    border-radius: 25px;
+    background: linear-gradient(120deg, #DCE9F7, #E8E8F8);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 42px;
+}
+
+.welcome-text {
+    max-width: 650px;
+    z-index: 1;
+}
+
+.welcome-label {
+    color: #6685A6;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.welcome-text h1 {
+    color: #2F4865;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 10px;
+    font-weight: 800;
+}
+
+.welcome-text > p:last-child {
+    color: #627B98;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.welcome-mascot {
+    min-width: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.welcome-mascot .robot-mascot {
+    scale: 1.3;
+    margin: 15px;
+}
+
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    margin-bottom: 20px;
+}
+
+.section-heading h2 {
+    color: #2F4865;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.section-heading p {
+    color: #8493A5;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* OVERVIEW CARDS */
+
+.overview-section {
+    margin-bottom: 42px;
+}
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.overview-card {
+    min-height: 115px;
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: white;
+    border: 1px solid #E8EDF3;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(58, 82, 110, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.overview-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(58, 82, 110, 0.09);
+}
+
+.overview-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.task-icon {
+    background: #EAF1FC;
+}
+
+.completed-icon {
+    background: #E8F5EF;
+    color: #5C9C7B;
+}
+
+.class-icon {
+    background: #F0ECFA;
+}
+
+.overview-card p {
+    color: #8493A5;
+    font-size: 12px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.overview-card h3 {
+    color: #344F6D;
+    font-size: 27px;
+    font-weight: 800;
+    margin: 0;
+}
+
+
+/* DASHBOARD SECTIONS AND CARDS */
+
+.dashboard-section {
+    margin-bottom: 42px;
+    scroll-margin-top: 100px;
+}
+
+#homeSection {
+    scroll-margin-top: 100px;
+}
+
+.dashboard-card {
+    background: white;
+    border: 1px solid #E8EDF3;
+    border-radius: 20px;
+    padding: 27px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 18px rgba(58, 82, 110, 0.035);
+}
+
+.dashboard-card > h3 {
+    color: #405A76;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+
+/* FORMS */
+
+.task-form,
+.class-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.form-group label {
+    color: #63778E;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    box-sizing: border-box;
+    border: 1px solid #DCE5EE;
+    border-radius: 10px;
+    background: #FAFCFE;
+    color: #354B64;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #8BAFD4;
+    box-shadow: 0 0 0 3px rgba(139, 175, 212, 0.15);
+}
+
+.form-group input::placeholder {
+    color: #AAB6C4;
+}
+
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    min-height: 44px;
+    padding: 11px 20px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.primary-btn {
+    border: none;
+    background: #668BB3;
+    color: white;
+}
+
+.primary-btn:hover {
+    background: #52799F;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    border: 1px solid #D7E2ED;
+    background: #F4F7FB;
+    color: #526D8B;
+}
+
+.secondary-btn:hover {
+    background: #E8EFF7;
+}
+
+
+/* TASK LIST */
+
+.task-list-container {
+    margin-top: 30px;
+    border-top: 1px solid #EDF1F5;
+    padding-top: 22px;
+}
+
+.task-list-container h3 {
+    color: #405A76;
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+#taskList {
+    padding-left: 0;
+    list-style: none;
+}
+
+#taskList li {
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: #F7F9FC;
+    border: 1px solid #E9EEF4;
+    border-radius: 12px;
+    color: #52677F;
+}
+
+
+/* TIMETABLE */
+
+.timetable-card {
+    overflow: hidden;
+}
+
+.timetable-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.week-calendar {
+    min-width: 650px;
+}
+
+#classTable {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#classTable th,
+#classTable td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #EDF1F5;
+    color: #5C7188;
+    font-size: 13px;
+}
+
+#classTable th {
+    color: #435D79;
+    background: #F5F8FC;
+    font-weight: 700;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* ESP32 DEVICE */
+
+.device-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.device-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.device-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    background: #EAF1FC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.device-info h3 {
+    color: #405A76;
+    font-size: 15px;
+    margin: 0 0 5px;
+}
+
+.device-info p {
+    color: #8493A5;
+    font-size: 12px;
+    margin: 0;
+}
+
+.device-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 760px) {
+    .dashboard-topbar {
+        padding: 15px 5%;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 22px;
+    }
+
+    .dashboard-main {
+        width: 90%;
+        padding-top: 25px;
+    }
+
+    .welcome-banner {
+        padding: 28px;
+    }
+
+    .welcome-mascot {
+        min-width: 110px;
+    }
+
+    .welcome-mascot .robot-mascot {
+        scale: 0.9;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .task-form,
+    .class-form {
+        grid-template-columns: 1fr;
+    }
+
+    .device-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-banner {
+        padding: 23px 20px;
+    }
+
+    .welcome-text h1 {
+        font-size: 27px;
+    }
+
+    .welcome-text > p:last-child {
+        max-width: 210px;
+        font-size: 12px;
+    }
+
+    .welcome-mascot {
+        min-width: 80px;
+    }
+
+    .welcome-mascot .robot-mascot {
+        scale: 0.7;
+    }
+
+    .dashboard-card {
+        padding: 20px;
+    }
+
+    .dashboard-nav {
+        gap: 14px;
+    }
+
+    .dashboard-nav a {
+        font-size: 12px;
+    }
+}

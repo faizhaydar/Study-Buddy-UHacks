@@ -168,128 +168,291 @@
     <!-- DASHBOARD SECTION -->
     <div id="dashboard" hidden>
 
-       <h1>My Dashboard</h1>
-       <p id="welcome"></p>
-       <button id="logoutBtn">Logout</button>
-       <button id="connectDeviceBtn">Connect Device</button> 
-       <button id="disconnectDeviceBtn" hidden>Disconnect Device</button>
-       <p id="deviceStatus">Device not connected</p> <!--Buat ngedebug-->
+       <!-- TOP NAVIGATION -->
+       <header class="dashboard-topbar">
+        	<a href="#homeSection" class="dashboard-logo">StudyBuddy</a>
 
-       <hr>
-       <!-- Timetable section -->
-       <h2>Timetable</h2>
-       <h3>Add a Class</h3>
-              <label>Subject:</label>
-              <input id="subjectInput" type="text"
-                     placeholder="e.g. Engineering Mathematics">
+            <nav class="dashboard-nav">
+              <a href="#homeSection">Home</a>
+              <a href="#tasksSection">My Tasks</a>
+              <a href="#timetableSection">Timetable</a>
+            </nav>
 
-              <label>Day:</label>
-              <select id="dayInput">
-                     <option value="">Select a day</option>
-                     <option value="Monday">Monday</option>
-                     <option value="Tuesday">Tuesday</option>
-                     <option value="Wednesday">Wednesday</option>
-                     <option value="Thursday">Thursday</option>
-                     <option value="Friday">Friday</option>
-                     <option value="Saturday">Saturday</option>
-                     <option value="Sunday">Sunday</option>
-              </select>
-
-              <label>Start Time:</label>
-                     <input id="startTimeInput" type="time">
-              <label>End Time:</label>
-                     <input id="endTimeInput" type="time">
-
-              <label>Place:</label>
-              <input id="placeInput" type="text" placeholder="e.g. The Arc">
-
-              <button id="addClassBtn">Add Class</button>
-
-       <h3>My Weekly Schedule</h3>
-              <div class="timetable-container">
-              <div id="timetableList" class="week-calendar"></div>
-              </div>
-       <h3>Manage Existing Classes</h3>
-
-<div class="class-table-container">
-    <table id="classTable">
-        <thead>
-            <tr>
-                <th>Subject</th>
-                <th>Day</th>
-                <th>Start Time</th>
-                <th>End Time</th>
-                <th>Place</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-
-        <tbody id="classTableBody">
-        </tbody>
-    </table>
-</div>
-
-<!-- Edit Class Form -->
-<div id="editClassForm" hidden>
-
-       <h3>Edit Class</h3>
-
-       <label>Subject:</label>
-       <input id="editSubjectInput" type="text">
-
-       <label>Day:</label>
-       <select id="editDayInput">
-              <option value="Monday">Monday</option>
-              <option value="Tuesday">Tuesday</option>
-              <option value="Wednesday">Wednesday</option>
-              <option value="Thursday">Thursday</option>
-              <option value="Friday">Friday</option>
-              </select>
-
-              <label>Start Time:</label>
-              <input id="editStartTimeInput" type="time">
-
-              <label>End Time:</label>
-              <input id="editEndTimeInput" type="time">
-
-              <label>Place:</label>
-              <input id="editPlaceInput" type="text">
-
-              <button id="saveClassBtn">Save Changes</button>
-              <button id="cancelEditBtn">Cancel</button>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+       </header>
 
 
-       </div>
+       <main class="dashboard-main">
 
-        <hr>
+		<!-- WELCOME SECTION -->
+        <section id="homeSection" class="welcome-banner">
+            <div class="welcome-text">
+                <p class="welcome-label">YOUR ACADEMIC COMPANION</p>
+                <h1 id="welcome">Welcome!</h1>
+                <p>Stay organized, stay motivated, and make every study day count.</p>
+            </div>
 
-       <!-- Task Section -->
-       <div>
-       <input
-              id="taskInput"
-              type="text"
-              placeholder="Enter a new task"
-       >
+			<!-- CSS ROBOT MASCOT -->
+            <div class="welcome-mascot">
+                <div class="robot-mascot" role="img" aria-label="StudyBuddy robot mascot">
+                    <div class="robot-ear left-ear"></div>
+                    <div class="robot-ear right-ear"></div>
 
-       <label for="deadlineInput">Deadline:</label>
-       <input
-              id="deadlineInput"
-              type="datetime-local"
-       >
+                    <div class="robot-head">
+                        <div class="robot-face">
+                            <div class="robot-eyes">
+                                <span class="robot-eye"></span>
+                                <span class="robot-eye"></span>
+                            </div>
+                            <div class="robot-mouth"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-       <label for="urgencyInput">Urgency:</label>
-       <select id="urgencyInput">
-              <option value="Low">Low</option>
-              <option value="Medium" selected>Medium</option>
-              <option value="High">High</option>
-       </select>
+		<!-- OVERVIEW CARDS -->
+        <section class="overview-section">
+            <div class="section-heading">
+                <h2>Your Overview</h2>
+                <p>A quick look at your academic progress.</p>
+            </div>
 
-       <button id="addTaskBtn">Add Task</button>
+            <div class="overview-grid">
 
-       <!-- DISPLAY TASKS -->
-       <ul id="taskList"></ul>
-       </div>
-    </div>
+                <div class="overview-card">
+                    <div class="overview-icon task-icon">
+                        <span>📝</span>
+                    </div>
+                    <div>
+                        <p>Pending Tasks</p>
+                        <h3 id="pendingTaskCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon completed-icon">
+                        <span>✓</span>
+                    </div>
+                    <div>
+                        <p>Completed Tasks</p>
+                        <h3 id="completedTaskCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="overview-card">
+                    <div class="overview-icon class-icon">
+                        <span>📅</span>
+                    </div>
+                    <div>
+                        <p>Total Classes</p>
+                        <h3 id="totalClassCount">0</h3>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+		<!-- TASK SECTION -->
+        <section id="tasksSection" class="dashboard-section">
+            <div class="section-heading">
+                <h2>My Tasks</h2>
+                <p>Keep track of your assignments and deadlines.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Add a New Task</h3>
+
+                <div class="task-form">
+                    <div class="form-group">
+                        <label for="taskInput">Task name</label>
+                        <input
+                            type="text"
+                            id="taskInput"
+                            placeholder="What do you need to do?"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deadlineInput">Deadline</label>
+                        <input type="datetime-local" id="deadlineInput">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgencyInput">Urgency</label>
+                        <select id="urgencyInput">
+                            <option value="Low">Low</option>
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                        </select>
+                    </div>
+
+                    <button id="addTaskBtn" class="primary-btn">
+                        + Add Task
+                    </button>
+                </div>
+
+                <div class="task-list-container">
+                    <h3>Your Task List</h3>
+                    <ul id="taskList"></ul>
+                </div>
+            </div>
+        </section>
+
+		<!-- TIMETABLE SECTION -->
+        <section id="timetableSection" class="dashboard-section">
+            <div class="section-heading">
+                <h2>Weekly Timetable</h2>
+                <p>Organize your classes throughout the week.</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Add a Class</h3>
+
+                <div class="class-form">
+                    <div class="form-group">
+                        <label for="subjectInput">Subject</label>
+                        <input
+                            type="text"
+                            id="subjectInput"
+                            placeholder="e.g. Mathematics"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dayInput">Day</label>
+                        <select id="dayInput">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="startTimeInput">Start Time</label>
+                        <input type="time" id="startTimeInput">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endTimeInput">End Time</label>
+                        <input type="time" id="endTimeInput">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="placeInput">Place</label>
+                        <input
+                            type="text"
+                            id="placeInput"
+                            placeholder="e.g. Lecture Hall"
+                        >
+                    </div>
+
+                    <button id="addClassBtn" class="primary-btn">
+                        + Add Class
+                    </button>
+                </div>
+            </div>
+
+            <div class="dashboard-card timetable-card">
+                <h3>My Weekly Schedule</h3>
+                <div class="timetable-container">
+                    <div id="timetableList" class="week-calendar"></div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Manage Existing Classes</h3>
+
+                <div class="table-wrapper">
+                    <table id="classTable">
+                        <tbody id="classTableBody"></tbody>
+                    </table>
+                </div>
+
+
+				<!-- Edit Class Form -->
+				<div id="editClassForm" class="edit-class-form" hidden>
+
+					<h3>Edit Class</h3>
+
+					<div class="form-group">
+						<label for="editSubjectInput">Subject</label>
+        				<input id="editSubjectInput" type="text">
+					</div>
+
+					<div class="form-group">
+						<label for="editDayInput">Day</label>
+						<select id="editDayInput">
+							<option value="Monday">Monday</option>
+							<option value="Tuesday">Tuesday</option>
+							<option value="Wednesday">Wednesday</option>
+							<option value="Thursday">Thursday</option>
+							<option value="Friday">Friday</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+        				<label for="editStartTimeInput">Start Time</label>
+        				<input id="editStartTimeInput" type="time">
+    				</div>
+
+					<div class="form-group">
+						<label for="editEndTimeInput">End Time</label>
+						<input id="editEndTimeInput" type="time">
+					</div>	
+
+					<div class="form-group">
+						<label for="editPlaceInput">Place</label>
+						<input id="editPlaceInput" type="text">
+					</div>
+
+					<div class="edit-form-actions">
+						<button id="saveClassBtn" class="primary-btn" type="button">
+							Save Changes
+						</button>
+
+						<button id="cancelEditBtn" class="secondary-btn" type="button">
+							Cancel
+						</button>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ESP32 DEVICE SECTION -->
+        <section class="dashboard-section">
+            <div class="section-heading">
+                <h2>Your StudyBuddy Device</h2>
+                <p>Connect your physical StudyBuddy to sync your academic data.</p>
+            </div>
+
+            <div class="dashboard-card device-card">
+                <div class="device-info">
+                    <div class="device-icon">🤖</div>
+                    <div>
+                        <h3>ESP32 Connection</h3>
+                        <p id="deviceStatus">Device not connected</p>
+                    </div>
+                </div>
+
+                <div class="device-actions">
+                    <button id="connectDeviceBtn" class="primary-btn">
+                        Connect Device
+                    </button>
+
+                    <button id="disconnectDeviceBtn" class="secondary-btn" hidden>
+                        Disconnect Device
+                    </button>
+                </div>
+            </div>
+        </section>
+
+	   </main>
+	</div>
 
 
     <!-- SUPABASE LIBRARY -->
