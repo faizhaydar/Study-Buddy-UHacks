@@ -22,9 +22,6 @@ const supabaseClient = window.supabase.createClient(
 let serialPort = null;
 let serialWriter = null;
 
-const connectDeviceBtn =
-    document.getElementById("connectDeviceBtn");
-
 const deviceStatus =
     document.getElementById("deviceStatus");
 
