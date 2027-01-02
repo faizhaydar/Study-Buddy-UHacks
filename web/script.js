@@ -108,9 +108,6 @@ const editPlaceInput =  document.getElementById("editPlaceInput");
 const saveClassBtn = document.getElementById("saveClassBtn");
 const cancelEditBtn = document.getElementById("cancelEditBtn");
 
-//arduino elements
-const connectDeviceBtn =document.getElementById("connectDeviceBtn");
-connectDeviceBtn.addEventListener("click", connectDevice);
 
 let editingClassId = null;
 
